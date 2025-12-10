@@ -1,0 +1,48 @@
+-- =============================================
+-- Cron Job ID: 2
+-- Schedule: */10 * * * *
+-- Status: ACTIVE
+-- =============================================
+SELECT cron.schedule(
+    '*/10 * * * *',
+    $$SELECT net.http_post(url:='https://ylbhtznatvrnriodcqlz.supabase.co/functions/v1/batch-moderate-images', headers:='{"Content-Type": "application/json", "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsYmh0em5hdHZybnJpb2RjcWx6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MzY5NjI2MywiZXhwIjoyMDc5MjcyMjYzfQ.22ETgq8Zy_r_VEGR8QO7d-RvZTwIfFSjnbPi0xqkqFY"}'::JSONB, BODY:='{}'::JSONB) AS request_id;$$
+);
+
+-- Job Details:
+--   Node: localhost:5432
+--   Database: postgres
+--   Username: postgres
+--   Active: True
+
+-- =============================================
+-- Cron Job ID: 3
+-- Schedule: 0 4 * * *
+-- Status: ACTIVE
+-- =============================================
+SELECT cron.schedule(
+    '0 4 * * *',
+    $$SELECT handle_expired_withdrawals();$$
+);
+
+-- Job Details:
+--   Node: localhost:5432
+--   Database: postgres
+--   Username: postgres
+--   Active: True
+
+-- =============================================
+-- Cron Job ID: 4
+-- Schedule: */10 * * * *
+-- Status: ACTIVE
+-- =============================================
+SELECT cron.schedule(
+    '*/10 * * * *',
+    $$SELECT net.http_post(url:='https://ylbhtznatvrnriodcqlz.supabase.co/functions/v1/batch-moderate-texts', headers:='{"Content-Type": "application/json", "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsYmh0em5hdHZybnJpb2RjcWx6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2MzY5NjI2MywiZXhwIjoyMDc5MjcyMjYzfQ.22ETgq8Zy_r_VEGR8QO7d-RvZTwIfFSjnbPi0xqkqFY"}'::JSONB, BODY:='{}'::JSONB) AS request_id;$$
+);
+
+-- Job Details:
+--   Node: localhost:5432
+--   Database: postgres
+--   Username: postgres
+--   Active: True
+

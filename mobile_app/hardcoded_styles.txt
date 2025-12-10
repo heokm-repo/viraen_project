@@ -1,0 +1,18 @@
+다음은 lib/screens/home_screen.dart에서 Theme.of(context)를 사용하도록 변경하기 위해 수정한 코드 조각들입니다.
+
+1. AppColors 직접 임포트 구문:
+import '../constants/app_colors.dart';
+
+2. AppBar 제목 스타일:
+style: const TextStyle(fontSize: 18),
+
+3. 동네 선택 메뉴의 활성 동네 체크 아이콘 색상:
+trailing: isActive
+    ? const Icon(Icons.check, color: AppColors.primary)
+    : null,
+
+4. 동네 선택 메뉴의 제목 스타일:
+style: TextStyle(
+  fontSize: 18,
+  fontWeight: FontWeight.bold,
+),

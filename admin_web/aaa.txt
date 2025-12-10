@@ -1,0 +1,59 @@
+BEGIN
+
+RETURN QUERY
+
+SELECT
+
+r.id AS report_id, -- [수정] 조회 시에도 별칭(Alias) 사용
+
+u.email AS reporter_email,
+
+u.nickname AS reporter_nickname,
+
+r.target_type::INT,
+
+r.target_id,
+
+-- 대상 정보 동적 조회 로직
+
+CASE
+
+WHEN r.target_type = 0 THEN (SELECT jsonb_build_object('name', nickname, 'email', email) FROM public.users WHERE id = r.target_id::UUID)
+
+WHEN r.target_type = 1 THEN (SELECT jsonb_build_object('title', title, 'region_id', region_id) FROM public.products WHERE id = r.target_id::BIGINT)
+
+WHEN r.target_type = 2 THEN jsonb_build_object('id', r.target_id)
+
+ELSE '{}'::jsonb
+
+END AS target_info,
+
+r.reason,
+
+r.description,
+
+r.status,
+
+r.created_at,
+
+COUNT(*) OVER()::BIGINT AS total_count
+
+FROM public.reports r
+
+LEFT JOIN public.users u ON r.reporter_id = u.id
+
+WHERE
+
+CASE WHEN p_status = 'PENDING' THEN r.status = 'PENDING'
+
+WHEN p_status = 'COMPLETED' THEN r.status IN ('RESOLVED', 'REJECTED')
+
+ELSE true
+
+END
+
+ORDER BY r.created_at DESC
+
+LIMIT p_limit OFFSET p_offset;
+
+END;

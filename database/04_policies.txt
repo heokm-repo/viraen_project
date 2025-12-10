@@ -1,0 +1,391 @@
+-- =============================================
+-- Policy: Admins can view all user regions
+-- Table: public.user_regions
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Admins can view all user regions
+    ON public.user_regions
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Users can delete own regions
+-- Table: public.user_regions
+-- Command: DELETE
+-- =============================================
+CREATE POLICY Users can delete own regions
+    ON public.user_regions
+    AS PERMISSIVE
+    FOR DELETE TO public
+    USING ((auth.uid() = user_id))
+;
+
+-- =============================================
+-- Policy: Users can insert own regions
+-- Table: public.user_regions
+-- Command: INSERT
+-- =============================================
+CREATE POLICY Users can insert own regions
+    ON public.user_regions
+    AS PERMISSIVE
+    FOR INSERT TO public
+    WITH CHECK ((auth.uid() = user_id))
+;
+
+-- =============================================
+-- Policy: Users can update own regions
+-- Table: public.user_regions
+-- Command: UPDATE
+-- =============================================
+CREATE POLICY Users can update own regions
+    ON public.user_regions
+    AS PERMISSIVE
+    FOR UPDATE TO public
+    USING ((auth.uid() = user_id))
+;
+
+-- =============================================
+-- Policy: Users can view own regions
+-- Table: public.user_regions
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Users can view own regions
+    ON public.user_regions
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING ((auth.uid() = user_id))
+;
+
+-- =============================================
+-- Policy: Authenticated users can create chats
+-- Table: public.chats
+-- Command: INSERT
+-- =============================================
+CREATE POLICY Authenticated users can create chats
+    ON public.chats
+    AS PERMISSIVE
+    FOR INSERT TO public
+    WITH CHECK ((auth.uid() = buyer_id))
+;
+
+-- =============================================
+-- Policy: Users can view their own chats
+-- Table: public.chats
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Users can view their own chats
+    ON public.chats
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING (((auth.uid() = buyer_id)
+ OR (auth.uid() = seller_id)))
+;
+
+-- =============================================
+-- Policy: Enable update for participants
+-- Table: public.messages
+-- Command: UPDATE
+-- =============================================
+CREATE POLICY Enable update for participants
+    ON public.messages
+    AS PERMISSIVE
+    FOR UPDATE TO authenticated
+    USING ((auth.uid() IN
+   (SELECT chats.buyer_id
+    FROM chats
+    WHERE (chats.id = messages.chat_id)
+    UNION SELECT chats.seller_id
+    FROM chats
+    WHERE (chats.id = messages.chat_id))))
+    WITH CHECK ((auth.uid() <> sender_id))
+;
+
+-- =============================================
+-- Policy: Users can insert their own messages
+-- Table: public.messages
+-- Command: INSERT
+-- =============================================
+CREATE POLICY Users can insert their own messages
+    ON public.messages
+    AS PERMISSIVE
+    FOR INSERT TO public
+    WITH CHECK ((auth.uid() = sender_id))
+;
+
+-- =============================================
+-- Policy: Users can view messages in their chats
+-- Table: public.messages
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Users can view messages in their chats
+    ON public.messages
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING ((EXISTS
+   (SELECT 1
+    FROM chats
+    WHERE ((chats.id = messages.chat_id)
+           AND ((chats.buyer_id = auth.uid())
+                OR (chats.seller_id = auth.uid()))))))
+;
+
+-- =============================================
+-- Policy: Users see own, Admins see all
+-- Table: public.user_withdrawals
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Users see own, Admins see all
+    ON public.user_withdrawals
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING (((auth.uid() = user_id)
+ OR (
+       (SELECT users.role
+        FROM users
+        WHERE (users.id = auth.uid())) = 'ADMIN'::text)))
+;
+
+-- =============================================
+-- Policy: Admins only can access archives
+-- Table: public.user_archives
+-- Command: ALL
+-- =============================================
+CREATE POLICY Admins only can access archives
+    ON public.user_archives
+    AS PERMISSIVE
+    FOR ALL TO service_role
+    USING (TRUE)
+    WITH CHECK (TRUE)
+;
+
+-- =============================================
+-- Policy: Public profiles are viewable by everyone
+-- Table: public.users
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Public profiles are viewable by everyone
+    ON public.users
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING (TRUE)
+;
+
+-- =============================================
+-- Policy: Users can update their own fcm_token
+-- Table: public.users
+-- Command: UPDATE
+-- =============================================
+CREATE POLICY Users can update their own fcm_token
+    ON public.users
+    AS PERMISSIVE
+    FOR UPDATE TO public
+    USING ((auth.uid() = id))
+    WITH CHECK ((auth.uid() = id))
+;
+
+-- =============================================
+-- Policy: Users can update their own profile
+-- Table: public.users
+-- Command: UPDATE
+-- =============================================
+CREATE POLICY Users can update their own profile
+    ON public.users
+    AS PERMISSIVE
+    FOR UPDATE TO public
+    USING ((auth.uid() = id))
+;
+
+-- =============================================
+-- Policy: Admins have full access
+-- Table: public.reports
+-- Command: ALL
+-- =============================================
+CREATE POLICY Admins have full access
+    ON public.reports
+    AS PERMISSIVE
+    FOR ALL TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Users can create reports
+-- Table: public.reports
+-- Command: INSERT
+-- =============================================
+CREATE POLICY Users can create reports
+    ON public.reports
+    AS PERMISSIVE
+    FOR INSERT TO public
+    WITH CHECK ((auth.uid() = reporter_id))
+;
+
+-- =============================================
+-- Policy: Users can view own reports
+-- Table: public.reports
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Users can view own reports
+    ON public.reports
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING ((auth.uid() = reporter_id))
+;
+
+-- =============================================
+-- Policy: Admins can delete any product
+-- Table: public.products
+-- Command: DELETE
+-- =============================================
+CREATE POLICY Admins can delete any product
+    ON public.products
+    AS PERMISSIVE
+    FOR DELETE TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Admins can see everything
+-- Table: public.products
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Admins can see everything
+    ON public.products
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Admins can update any product
+-- Table: public.products
+-- Command: UPDATE
+-- =============================================
+CREATE POLICY Admins can update any product
+    ON public.products
+    AS PERMISSIVE
+    FOR UPDATE TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Anyone can view products
+-- Table: public.products
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Anyone can view products
+    ON public.products
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING (TRUE)
+;
+
+-- =============================================
+-- Policy: Authenticated users can insert products
+-- Table: public.products
+-- Command: INSERT
+-- =============================================
+CREATE POLICY Authenticated users can insert products
+    ON public.products
+    AS PERMISSIVE
+    FOR INSERT TO public
+    WITH CHECK ((auth.uid() = seller_id))
+;
+
+-- =============================================
+-- Policy: Users can delete their own products
+-- Table: public.products
+-- Command: DELETE
+-- =============================================
+CREATE POLICY Users can delete their own products
+    ON public.products
+    AS PERMISSIVE
+    FOR DELETE TO public
+    USING ((auth.uid() = seller_id))
+;
+
+-- =============================================
+-- Policy: Users can update their own products
+-- Table: public.products
+-- Command: UPDATE
+-- =============================================
+CREATE POLICY Users can update their own products
+    ON public.products
+    AS PERMISSIVE
+    FOR UPDATE TO public
+    USING ((auth.uid() = seller_id))
+;
+
+-- =============================================
+-- Policy: Admins can modify regions
+-- Table: public.regions
+-- Command: ALL
+-- =============================================
+CREATE POLICY Admins can modify regions
+    ON public.regions
+    AS PERMISSIVE
+    FOR ALL TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Regions are viewable by everyone
+-- Table: public.regions
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Regions are viewable by everyone
+    ON public.regions
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING (TRUE)
+;
+
+-- =============================================
+-- Policy: Admins only
+-- Table: public.user_sanctions
+-- Command: ALL
+-- =============================================
+CREATE POLICY Admins only
+    ON public.user_sanctions
+    AS PERMISSIVE
+    FOR ALL TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+
+-- =============================================
+-- Policy: Admins can view moderation queue
+-- Table: public.image_moderation_queue
+-- Command: SELECT
+-- =============================================
+CREATE POLICY Admins can view moderation queue
+    ON public.image_moderation_queue
+    AS PERMISSIVE
+    FOR SELECT TO public
+    USING ((
+   (SELECT users.role
+    FROM users
+    WHERE (users.id = auth.uid())) = 'ADMIN'::text))
+;
+

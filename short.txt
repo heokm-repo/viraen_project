@@ -1,0 +1,36 @@
+# Viraen 프로젝트 기술 명세서
+
+## 1. 프로젝트 개요
+Viraen은 GPS 기반 지역 인증, 실시간 채팅, AI 이미지 검열, 관리자 제재 시스템을 갖춘 위치 기반 동네 중고거래 플랫폼입니다. (플랫폼: Android / Web)
+
+## 2. 상세 기능 명세
+### (1) 사용자 모바일 앱 (User App)
+위치 기반 상품 검색, 실시간 채팅, 푸시 알림, 상품 관리, 소셜 로그인, 신고 및 프로필 관리 기능을 포함합니다.
+
+### (2) 관리자 웹 (Admin Web)
+신고 관리, 사용자 제재, 사용자 및 상품 관리, 데이터 테이블 UI를 통한 관리 기능을 제공합니다.
+
+### (3) 백엔드 및 인프라 (Backend)
+Supabase PostgreSQL 데이터베이스, PostGIS, RPC 함수, Edge Functions, Cron Job을 활용하여 이미지 검열, 데이터 보관 정책 등을 자동화합니다.
+
+## 3. 기술 스택 (Tech Stack)
+### Frontend (Mobile)
+  프레임워크: Flutter
+  주요 패키지: supabase_flutter, google_sign_in, google_maps_flutter, image_picker, firebase_messaging, geolocator, google_mlkit_image_labeling, cached_network_image, http, flutter_local_notifications, shared_preferences, url_launcher, flutter_dotenv
+
+### Frontend (Web - Admin)
+  프레임워크: Flutter Web
+  주요 패키지: supabase_flutter, go_router, provider, data_table_2, intl, flutter_dotenv
+
+### Backend
+  BaaS: Supabase (PostgreSQL, PostGIS, RLS, Realtime, Storage, Edge Functions, Cron Jobs)
+  Edge Functions: Deno/TypeScript, @supabase/supabase-js, firebase-admin
+
+### External APIs
+  Google Services (Sign-In, Maps, ML Kit)
+  Firebase (FCM, Admin SDK)
+  Naver Cloud Platform (지도 API)
+  Hive AI (Vision API)
+
+## 4. 핵심 기술 구현 (Key Implementation)
+PostGIS를 활용한 위치 기반 검색 최적화, 트랜잭션 기반의 원자적 제재 시스템, AI 기반 이미지 검열 자동화, Supabase Realtime을 활용한 실시간 채팅, Soft Delete 및 Cron Job 기반의 데이터 정책을 핵심 기술로 구현했습니다.

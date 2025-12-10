@@ -1,0 +1,54 @@
+-- =============================================
+-- Trigger: handle_updated_at
+-- Table: users
+-- Event: UPDATE
+-- =============================================
+CREATE TRIGGER handle_updated_at
+    AFTER UPDATE ON users
+    FOR EACH ROW
+    EXECUTE FUNCTION moddatetime('updated_at');
+
+-- =============================================
+-- Trigger: handle_text_moderation_messages
+-- Table: messages
+-- Event: INSERT
+-- =============================================
+CREATE TRIGGER handle_text_moderation_messages
+    AFTER INSERT ON messages
+    FOR EACH ROW
+    WHEN (NEW.text IS NOT NULL AND LENGTH(TRIM(NEW.text)) > 0)
+    EXECUTE FUNCTION queue_text_for_moderation('messages', 'message');
+
+-- =============================================
+-- Trigger: handle_text_moderation_products
+-- Table: products
+-- Event: INSERT, UPDATE
+-- =============================================
+CREATE TRIGGER handle_text_moderation_products_insert
+    AFTER INSERT ON products
+    FOR EACH ROW
+    EXECUTE FUNCTION queue_product_text_for_moderation();
+
+CREATE TRIGGER handle_text_moderation_products_update
+    AFTER UPDATE ON products
+    FOR EACH ROW
+    WHEN (OLD.title IS DISTINCT FROM NEW.title OR OLD.description IS DISTINCT FROM NEW.description)
+    EXECUTE FUNCTION queue_product_text_for_moderation();
+
+-- =============================================
+-- Trigger: handle_text_moderation_users
+-- Table: users
+-- Event: INSERT, UPDATE
+-- =============================================
+CREATE TRIGGER handle_text_moderation_users_insert
+    AFTER INSERT ON users
+    FOR EACH ROW
+    WHEN (NEW.nickname IS NOT NULL AND LENGTH(TRIM(NEW.nickname)) > 0)
+    EXECUTE FUNCTION queue_text_for_moderation('users', 'user_nickname');
+
+CREATE TRIGGER handle_text_moderation_users_update
+    AFTER UPDATE ON users
+    FOR EACH ROW
+    WHEN (OLD.nickname IS DISTINCT FROM NEW.nickname AND NEW.nickname IS NOT NULL AND LENGTH(TRIM(NEW.nickname)) > 0)
+    EXECUTE FUNCTION queue_text_for_moderation('users', 'user_nickname');
+

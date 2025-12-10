@@ -1,0 +1,112 @@
+viraen_project/
+├── admin_web/              # Flutter 웹 프로젝트 (관리자용)
+│   ├── lib/                # ★★★ Dart 코드의 핵심 ★★★
+│   │   ├── main.dart       # 앱 시작점 (Supabase 초기화 및 앱 실행)
+│   │   ├── constants/      # 앱 전반에 걸친 상수
+│   │   │   └── app_colors.dart  # 앱 색상 상수 정의
+│   │   ├── screens/        # UI 화면 (페이지) 위젯
+│   │   │   ├── admin_layout.dart  # 관리자 레이아웃 (네비게이션 바 등)
+│   │   │   ├── dashboard_screen.dart  # 대시보드 화면 (통계 및 개요)
+│   │   │   ├── login_screen.dart  # 관리자 로그인 화면
+│   │   │   ├── report_management_screen.dart  # 신고 관리 화면
+│   │   │   └── user_management_screen.dart  # 사용자 관리 화면
+│   │   ├── services/       # 비즈니스 로직 및 서비스
+│   │   │   ├── admin_action_service.dart  # 관리자 액션 (제재 집행, 신고 반려, 제재 철회)
+│   │   │   ├── admin_product_query_service.dart  # 상품 조회 서비스
+│   │   │   ├── admin_report_query_service.dart  # 신고 조회 서비스 (필터링, 페이징)
+│   │   │   └── admin_user_query_service.dart  # 사용자 조회 서비스
+│   │   ├── theme/          # 앱 테마 및 스타일
+│   │   │   ├── app_theme.dart  # 앱 테마 정의
+│   │   │   └── theme_manager.dart  # 테마 관리 (다크모드 등)
+│   │   └── widgets/        # 재사용 가능한 UI 컴포넌트
+│   │       └── report_detail_dialog.dart  # 신고 상세 정보 다이얼로그
+│   ├── web/                # 웹 관련 파일
+│   ├── assets/             # 리소스 파일 (이미지, 폰트 등)
+│   ├── test/               # 테스트 코드
+│   ├── analysis_options.yaml
+│   ├── README.md
+│   ├── pubspec.yaml        # 프로젝트 종속성 및 설정
+│   └── pubspec.lock
+├── backend/                # 백엔드 (Supabase)
+│   ├── schema.sql          # 데이터베이스 스키마
+│   └── supabase/
+│       ├── functions/      # Supabase Edge Functions
+│       │   ├── batch-moderate-images/
+│       │   │   ├── deno.json
+│       │   │   └── index.ts
+│       │   └── send-push-notification/
+│       │       └── index.ts
+│       ├── schema.sql      # Supabase 스키마
+│       └── config.toml     # Supabase 프로젝트 설정
+├── database/               # 데이터베이스 관련 문서
+│   ├── 00_status_reference.txt
+│   ├── 01_tables.txt
+│   ├── 02_functions.txt
+│   ├── 03_triggers.txt
+│   ├── 04_policies.txt
+│   └── 05_cron.txt
+├── mobile_app/             # Flutter 모바일 앱 프로젝트 (사용자용)
+│   ├── lib/                # ★★★ Dart 코드의 핵심 ★★★
+│   │   ├── main.dart       # 앱 시작점 (Firebase 초기화, FCM 설정, 앱 실행)
+│   │   ├── constants/      # 앱 전반에 걸친 상수
+│   │   │   ├── app_colors.dart  # 앱 색상 상수 정의
+│   │   │   └── app_constants.dart  # 앱 전역 상수 정의
+│   │   ├── models/         # 데이터 모델 (API 응답 등)
+│   │   │   └── region_model.dart  # 지역 정보 모델
+│   │   ├── screens/        # UI 화면 (페이지) 위젯
+│   │   │   ├── chat_list_screen.dart  # 채팅 목록 화면
+│   │   │   ├── chat_room_screen.dart  # 채팅방 화면 (실시간 메시지)
+│   │   │   ├── detail_screen.dart  # 상품 상세 화면
+│   │   │   ├── home_screen.dart  # 홈 화면 (상품 목록)
+│   │   │   ├── login_screen.dart  # 로그인 화면 (Google OAuth)
+│   │   │   ├── main_screen.dart  # 메인 화면 (하단 네비게이션)
+│   │   │   ├── meeting_screen.dart  # 거래 약속 화면
+│   │   │   ├── my_page_screen.dart  # 마이페이지 화면
+│   │   │   ├── region_auth_screen.dart  # 지역 인증 화면
+│   │   │   └── upload_screen.dart  # 상품 업로드 화면
+│   │   ├── services/       # 비즈니스 로직 및 서비스
+│   │   │   ├── active_chat_room_manager.dart  # 현재 활성 채팅방 관리
+│   │   │   ├── auth_service.dart  # 인증 서비스 (Google 로그인, 로그아웃)
+│   │   │   ├── chat_service.dart  # 채팅 서비스 (메시지 송수신, 실시간 구독)
+│   │   │   ├── fcm_service.dart  # Firebase Cloud Messaging 서비스
+│   │   │   ├── local_notification_service.dart  # 로컬 알림 서비스
+│   │   │   ├── location_service.dart  # 위치 서비스 (GPS, 주소 변환, 지역 인증)
+│   │   │   ├── product_service.dart  # 상품 서비스 (CRUD, 검색, 필터링)
+│   │   │   ├── report_service.dart  # 신고 서비스
+│   │   │   ├── supabase_storage_service.dart  # Supabase Storage 서비스 (이미지 업로드)
+│   │   │   └── user_service.dart  # 사용자 서비스 (프로필 조회/수정, 회원탈퇴)
+│   │   ├── theme/          # 앱 테마 및 스타일
+│   │   │   ├── app_theme.dart  # 앱 테마 정의
+│   │   │   └── theme_manager.dart  # 테마 관리 (다크모드 등)
+│   │   ├── utils/          # 유틸리티 함수
+│   │   │   ├── category_classifier.dart  # 상품 카테고리 분류 유틸리티
+│   │   │   ├── constants.dart  # 유틸리티 상수
+│   │   │   └── initialization.dart  # 앱 초기화 유틸리티
+│   │   └── widgets/        # 재사용 가능한 UI 컴포넌트
+│   │       ├── auth_gate.dart  # 인증 게이트 (로그인 여부 확인)
+│   │       ├── empty_state_widget.dart  # 빈 상태 위젯
+│   │       ├── product_image.dart  # 상품 이미지 위젯
+│   │       ├── product_list_item.dart  # 상품 리스트 아이템 위젯
+│   │       ├── product_status_badge.dart  # 상품 상태 뱃지 위젯
+│   │       ├── report_dialog.dart  # 신고 다이얼로그 위젯
+│   │       └── terms_agreement_checkbox.dart  # 약관 동의 체크박스 위젯
+│   ├── android/            # Android 네이티브 코드
+│   ├── ios/                # iOS 네이티브 코드
+│   ├── web/                # 웹 관련 파일
+│   ├── linux/              # Linux 네이티브 코드
+│   ├── macos/              # macOS 네이티브 코드
+│   ├── windows/            # Windows 네이티브 코드
+│   ├── test/               # 테스트 코드
+│   ├── analysis_options.yaml
+│   ├── firebase.json       # Firebase 설정
+│   ├── storage.rules       # Firebase Storage 규칙
+│   ├── hardcoded_styles.txt
+│   ├── SUPABASE_EDGE_FUNCTION_SETUP.md
+│   ├── README.md
+│   ├── pubspec.yaml        # 프로젝트 종속성 및 설정
+│   └── pubspec.lock
+├── addition.txt
+├── location_service_terms.txt
+├── privacy_policy.txt
+├── readme.txt
+└── project_structure.txt   # 현재 프로젝트 구조
